@@ -527,7 +527,7 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 1,
     },
     {
-        // iPhone 12 Pro (iPhone13,2, A14) on 27.0.1.  Candidate row derived
+        // iPhone 12 Pro (iPhone13,3, A14) on 27.0.1.  Candidate row derived
         // statically with c22dev's OffsetFinder2 from the exact 24A446
         // release kernelcache (shared by iPhone13,2 and iPhone13,3): kernel
         // addresses, host_statistics64 slots and the ANE sink geometry come
@@ -535,8 +535,8 @@ static const KRWTargetProfile kProfiles[] = {
         // the generated subtype-4 carriers while write/exact stay subtype-7
         // templates retargeted to 4.  Carrier admission and the on-device
         // proof have NOT been validated on hardware yet.
-        .identifier = "iphone13,2-24A446",
-        .machine = "iPhone13,2",
+        .identifier = "iphone13,3-24A446",
+        .machine = "iPhone13,3",
         .build = "24A446",
         .capabilities = KRWCapabilityBootKCRead |
             KRWCapabilityBootKCWrite |
