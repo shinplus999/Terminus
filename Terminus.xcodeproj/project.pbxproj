@@ -30,6 +30,9 @@
 		A10000000000000000000025 /* grabkernel.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003A /* grabkernel.m */; };
 		A10000000000000000000026 /* utils.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003B /* utils.m */; };
 		A10000000000000000000027 /* partial.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003F /* partial.m */; };
+		A10000000000000000000028 /* read_s4_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000042 /* read_s4_template.hwx */; };
+		A10000000000000000000029 /* zero_s4_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000043 /* zero_s4_template.hwx */; };
+		A1000000000000000000002A /* kernelcache.iphone13,2-24A446 in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000044 /* kernelcache.iphone13,2-24A446 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +75,9 @@
 		A2000000000000000000003F /* partial.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = partial/src/partial.m; sourceTree = "<group>"; };
 		A20000000000000000000040 /* partial.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = partial/include/partial.h; sourceTree = "<group>"; };
 		A20000000000000000000041 /* partial_private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = partial/include/partial_private.h; sourceTree = "<group>"; };
+		A20000000000000000000042 /* read_s4_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_s4_template.hwx; sourceTree = "<group>"; };
+		A20000000000000000000043 /* zero_s4_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_s4_template.hwx; sourceTree = "<group>"; };
+		A20000000000000000000044 /* kernelcache.iphone13,2-24A446 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "kernelcache.iphone13,2-24A446"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -167,6 +173,9 @@
 				A2000000000000000000002F /* read_h12_template.hwx */,
 				A2000000000000000000002E /* zero_h12_template.hwx */,
 				A20000000000000000000015 /* zero_h18_template.hwx */,
+				A20000000000000000000042 /* read_s4_template.hwx */,
+				A20000000000000000000043 /* zero_s4_template.hwx */,
+				A20000000000000000000044 /* kernelcache.iphone13,2-24A446 */,
 			);
 			path = resources;
 			sourceTree = "<group>";
@@ -252,6 +261,9 @@
 				A1000000000000000000001E /* read_h12_template.hwx in Resources */,
 				A1000000000000000000001D /* zero_h12_template.hwx in Resources */,
 				A1000000000000000000000D /* zero_h18_template.hwx in Resources */,
+				A10000000000000000000028 /* read_s4_template.hwx in Resources */,
+				A10000000000000000000029 /* zero_s4_template.hwx in Resources */,
+				A1000000000000000000002A /* kernelcache.iphone13,2-24A446 in Resources */,
 				A10000000000000000000021 /* assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

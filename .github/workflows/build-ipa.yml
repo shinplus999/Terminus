@@ -1,0 +1,69 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Static audit
+        run: python3 tests/audit_static.py
+
+      - name: Build Terminus (unsigned, device)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            build 2>&1 | tail -40
+
+      - name: Inspect app bundle
+        run: |
+          APP=build/Release-iphoneos/Terminus.app
+          ls -la "$APP"
+          lipo -info "$APP/Terminus" || file "$APP/Terminus"
+          test -f "$APP/read_s4_template.hwx"
+          test -f "$APP/zero_s4_template.hwx"
+          test -f "$APP/kernelcache.iphone13,2-24A446"
+          test -f "$APP/write_max_template.hwx"
+          test -f "$APP/write_exact6_template.hwx"
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP=build/Release-iphoneos/Terminus.app
+          rm -rf Payload Terminus-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry Terminus-unsigned.ipa Payload
+          ls -la Terminus-unsigned.ipa
+          shasum -a 256 Terminus-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-unsigned-ipa
+          path: Terminus-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
