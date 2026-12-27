@@ -531,10 +531,15 @@ static const KRWTargetProfile kProfiles[] = {
         // statically with c22dev's OffsetFinder2 from the exact 24A446
         // release kernelcache (shared by iPhone13,2 and iPhone13,3): kernel
         // addresses, host_statistics64 slots and the ANE sink geometry come
-        // from that image.  A14 uses HWX subtype 4 (H13): read and zero use
-        // the generated subtype-4 carriers while write/exact stay subtype-7
-        // templates retargeted to 4.  Carrier admission and the on-device
-        // proof have NOT been validated on hardware yet.
+        // from that image.  A14 uses HWX subtype 4 (H13).  The first device
+        // run (27/12) with the generated read_s4/zero_s4 carriers reached
+        // the pinned post-store reject on every load but the read carrier
+        // left the HOST_VM_INFO64 relay untouched and the proof failed
+        // (relay exact-restore verification failed).  This second candidate
+        // switches read/zero to the hardware-validated generic subtype-7
+        // carriers retargeted to subtype 4 (the configuration reported
+        // working for the validated A15/A16 rows, e.g. iphone14,4-24B119 and
+        // iphone15,2-24B119); capabilities stay 0xfef.  Still unverified.
         .identifier = "iphone13,3-24A446",
         .machine = "iPhone13,3",
         .build = "24A446",
@@ -572,10 +577,10 @@ static const KRWTargetProfile kProfiles[] = {
         .readSinkLowPlane = 237,
         .readSinkHighPlane = 238,
         .hwxCPUSubtype = 4,
-        .readTemplate = "read_s4_template",
+        .readTemplate = "read_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =
-            "33c2fa3e3ec07e7edb7c69f44db9980f0ce341d915b0d82d60f5d037522973a0",
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
         .writeTemplate = "write_max_template",
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =
@@ -587,10 +592,10 @@ static const KRWTargetProfile kProfiles[] = {
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_s4_template",
+        .zeroTemplate = "zero_template",
         .zeroTemplateSize = 65536,
         .zeroTemplateSHA256 =
-            "6c23e162d4ac06c92fb962f164aa2db35feaef1a6814e0fc3d024ea2a00fdb0a",
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
         .zeroMapCount = 1,
     },
 };
